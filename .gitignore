@@ -1,0 +1,31 @@
+# Large sequencing/genomics data
+*.bam
+*.bai
+*.cram
+*.crai
+*.fastq
+*.fastq.gz
+*.fq.gz
+
+# Reference genomes
+*.fa
+*.fasta
+*.fna
+*.fai
+*.dict
+
+# Large variant files
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.g.vcf.gz
+*.g.vcf.gz.tbi
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.DS_Store

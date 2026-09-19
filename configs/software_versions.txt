@@ -1,0 +1,5 @@
+Python: Python 3.11.16
+Samtools: samtools 1.24
+Bcftools: bcftools 1.24
+Git: git version 2.55.0
+Docker: Docker version 29.8.1, build 4a63305

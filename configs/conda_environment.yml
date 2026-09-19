@@ -1,0 +1,17 @@
+name: gatkbench
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - git
+  - numpy
+  - bcftools
+  - matplotlib
+  - psutil
+  - python=3.11
+  - samtools
+  - pandas
+  - htslib
+  - pyyaml
+prefix: /home/noor/miniconda3/envs/gatkbench
