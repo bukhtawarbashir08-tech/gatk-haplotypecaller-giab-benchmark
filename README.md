@@ -35,31 +35,35 @@ SNP / INDEL precision-recall analysis
    v
 Controlled parameter comparison
 
+## Results (baseline)
 
-## Results
+hap.py against GIAB v4.2.1, PASS variants inside the high-confidence regions.
 
-Benchmarked with hap.py against the GIAB v4.2.1 truth set, inside the high-confidence regions.
-
-| Variant type | Precision | Recall | F1 |
-|---|---|---|---|
-| SNP |  |  |  |
-| INDEL |  |  |  |
+| Variant type | Recall | Precision | F1 | TP | FP | FN |
+|---|---|---|---|---|---|---|
+| SNP | 0.9996 | 0.9973 | 0.9985 | 2580 | 7 | 1 |
+| INDEL | 0.9977 | 1.0000 | 0.9988 | 425 | 0 | 1 |
 
 ## Parameter comparison
 
-Baseline frozen first, then one parameter changed at a time and re-benchmarked under identical conditions.
+Baseline frozen first, then a single HaplotypeCaller parameter changed and re-benchmarked under identical conditions (same BAM, reference, region, truth set and hap.py settings).
 
-| Configuration | SNP F1 | INDEL F1 | Outcome |
-|---|---|---|---|
-| Default (baseline) |  |  | kept |
-|  |  |  | rejected — more false positives, no recall gain |
+| Configuration | SNP F1 | SNP precision | SNP FP | SNP recall | Outcome |
+|---|---|---|---|---|---|
+| Baseline (default `--min-pruning 2`) | 0.998453 | 0.997295 | 7 | 0.999613 | kept |
+| `--min-pruning 1` | 0.998066 | 0.996525 | 9 | 0.999613 | rejected |
+
+INDEL metrics were identical across both configurations (F1 0.998825, 0 FP).
+
+**Decision:** lowering `--min-pruning` to 1 retains more low-support assembly paths. It added 2 false-positive SNPs and lowered precision, while recall stayed exactly the same (2580/2581 true positives in both). The more permissive setting cost precision for no sensitivity gain, so the baseline was kept.
 
 ## Running it
 
 ```bash
-bash scripts/<script name>.sh
+bash scripts/run_baseline.sh      # baseline configuration
+bash scripts/run_minprune1.sh     # --min-pruning 1 variant
+bash scripts/benchmark_happy.sh   # hap.py vs GIAB truth set
+python scripts/compare_results.py # side-by-side comparison
 ```
 
-## Scope
 
-Single 2 Mb region (chr20:10,000,000–12,000,000), high-confidence regions only, so these numbers do not represent whole-genome performance.
