@@ -35,5 +35,31 @@ SNP / INDEL precision-recall analysis
    v
 Controlled parameter comparison
 
-cat > README.md <<'EOF'
-cat > README.md <<'EOF'
+
+## Results
+
+Benchmarked with hap.py against the GIAB v4.2.1 truth set, inside the high-confidence regions.
+
+| Variant type | Precision | Recall | F1 |
+|---|---|---|---|
+| SNP |  |  |  |
+| INDEL |  |  |  |
+
+## Parameter comparison
+
+Baseline frozen first, then one parameter changed at a time and re-benchmarked under identical conditions.
+
+| Configuration | SNP F1 | INDEL F1 | Outcome |
+|---|---|---|---|
+| Default (baseline) |  |  | kept |
+|  |  |  | rejected — more false positives, no recall gain |
+
+## Running it
+
+```bash
+bash scripts/<script name>.sh
+```
+
+## Scope
+
+Single 2 Mb region (chr20:10,000,000–12,000,000), high-confidence regions only, so these numbers do not represent whole-genome performance.
